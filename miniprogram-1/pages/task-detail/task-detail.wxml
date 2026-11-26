@@ -1,0 +1,98 @@
+<!-- pages/task-detail/task-detail.wxml -->
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-text" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 内容 -->
+  <block wx:else>
+    <!-- 状态栏 -->
+    <view class="status-bar status-{{task.status}}">
+      <text>{{task.status}}</text>
+    </view>
+
+    <!-- 标题 -->
+    <view class="detail-card">
+      <text class="detail-title">{{task.title}}</text>
+      <view class="reward-box" wx:if="{{task.reward && task.reward !== '面议'}}">
+        <text class="reward-price">{{task.reward}}</text>
+      </view>
+    </view>
+
+    <!-- 发布者信息 -->
+    <view class="detail-card publisher-box">
+      <view class="publisher-info">
+        <view class="publisher-avatar">
+          <text>{{task.publisher_name ? task.publisher_name.charAt(0) : '?'}}</text>
+        </view>
+        <view class="publisher-detail">
+          <text class="publisher-name">{{task.publisher_name || '匿名'}}</text>
+          <text class="publish-time">{{task.create_time}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 详细信息 -->
+    <view class="detail-card">
+      <view class="info-row">
+        <text class="info-label">分类</text>
+        <text class="info-value">{{task.category || '其他'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">地点</text>
+        <text class="info-value">{{task.location || '未填写'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">报酬</text>
+        <text class="info-value reward-value">{{task.reward || '面议'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">浏览</text>
+        <text class="info-value">{{task.views || 0}}次</text>
+      </view>
+    </view>
+
+    <!-- 详细描述 -->
+    <view class="detail-card">
+      <text class="section-subtitle">详细描述</text>
+      <text class="desc-text">{{task.description}}</text>
+    </view>
+
+    <!-- 帮助者信息 -->
+    <view class="detail-card" wx:if="{{task.helper_name}}">
+      <text class="section-subtitle">帮助者</text>
+      <view class="helper-info">
+        <view class="helper-avatar">
+          <text>{{task.helper_name.charAt(0)}}</text>
+        </view>
+        <text class="helper-name">{{task.helper_name}}</text>
+      </view>
+    </view>
+  </block>
+</view>
+
+<!-- 底部操作栏 -->
+<view class="bottom-bar" wx:if="{{!loading && task}}">
+  <!-- 进行中 - 非发布者：申请完成 -->
+  <button wx:if="{{task.status === '进行中' && currentUser && currentUser.id !== task.publisher_id}}" 
+          class="btn-green" bindtap="applyComplete">申请完成任务</button>
+  
+  <!-- 进行中 - 发布者：等待中 -->
+  <view wx:if="{{task.status === '进行中' && currentUser && currentUser.id === task.publisher_id}}" 
+        class="waiting-text">等待他人接受任务...</view>
+  
+  <!-- 申请完成 - 发布者：确认/拒绝 -->
+  <view wx:if="{{task.status === '申请完成' && currentUser && currentUser.id === task.publisher_id}}" 
+        class="btn-group">
+    <button class="btn-green" bindtap="confirmComplete" data-accept="{{true}}">确认完成</button>
+    <button class="btn-red" bindtap="confirmComplete" data-accept="{{false}}">拒绝</button>
+  </view>
+  
+  <!-- 申请完成 - 申请者：等待中 -->
+  <view wx:if="{{task.status === '申请完成' && currentUser && currentUser.id === task.helper_id}}" 
+        class="waiting-text">等待发布者确认...</view>
+  
+  <!-- 已完成 -->
+  <view wx:if="{{task.status === '已完成'}}" class="completed-text">✓ 任务已完成</view>
+</view>

@@ -1,0 +1,160 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <!-- 快捷入口 -->
+  <view class="grid-menu">
+    <view class="menu-item" bindtap="doPublish" data-type="task">
+      <view class="menu-icon">🙌</view>
+      <text>发布求助</text>
+    </view>
+    <view class="menu-item" bindtap="doPublish" data-type="lost">
+      <view class="menu-icon">🔍</view>
+      <text>失物招领</text>
+    </view>
+    <view class="menu-item" bindtap="doPublish" data-type="secondhand">
+      <view class="menu-icon">🔄</view>
+      <text>发布二手</text>
+    </view>
+    <view class="menu-item" bindtap="doPublish" data-type="study">
+      <view class="menu-icon">👥</view>
+      <text>创建小组</text>
+    </view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-card">
+    <view class="stat-item" wx:for="{{stats}}" wx:key="index">
+      <text class="stat-num">{{item.value}}</text>
+      <text class="stat-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <!-- 最新求助 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">最新求助</text>
+      <text class="section-more" bindtap="goToTasks">查看全部</text>
+    </view>
+    <view class="task-list">
+      <block wx:for="{{tasks}}" wx:key="id">
+        <view class="task-card" bindtap="goToTaskDetail" data-id="{{item.id}}">
+          <view class="task-header">
+            <text class="task-title">{{item.title}}</text>
+            <text class="tag {{item.status === '进行中' ? 'tag-primary' : (item.status === '申请完成' ? 'tag-warning' : 'tag-success')}}">{{item.status}}</text>
+          </view>
+          <text class="task-desc">{{item.description}}</text>
+          <view class="task-footer">
+            <text>👤 {{item.publisher_name}}</text>
+            <text>📍 {{item.location}}</text>
+            <text>💰 {{item.reward || '面议'}}</text>
+          </view>
+        </view>
+      </block>
+      <view wx:if="{{tasks.length === 0}}" class="empty-state">暂无任务</view>
+    </view>
+  </view>
+
+  <!-- 最新失物 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">最新失物</text>
+      <text class="section-more" bindtap="goToLost">查看全部</text>
+    </view>
+    <scroll-view class="lost-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <block wx:for="{{lost}}" wx:key="id">
+        <view class="lost-item" bindtap="goToLostDetail" data-id="{{item.id}}">
+          <view class="lost-card">
+            <view class="lost-header">
+              <text class="lost-title">{{item.title}}</text>
+              <text class="tag {{item.type === '丢失' ? 'tag-warning' : 'tag-primary'}}">{{item.type}}</text>
+            </view>
+            <text class="lost-desc">{{item.description}}</text>
+            <view class="lost-footer">
+              <text>👤 {{item.publisher_name}}</text>
+              <text>📍 {{item.location}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+
+  <!-- 最新二手 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">最新二手</text>
+      <text class="section-more" bindtap="goToSecondhand">查看全部</text>
+    </view>
+    <scroll-view class="secondhand-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <block wx:for="{{secondhand}}" wx:key="id">
+        <view class="secondhand-item" bindtap="goToSecondhandDetail" data-id="{{item.id}}">
+          <view class="secondhand-card">
+            <view class="secondhand-header">
+              <text class="secondhand-title">{{item.title}}</text>
+              <text class="price">¥{{item.price}}</text>
+            </view>
+            <text class="secondhand-desc">{{item.description}}</text>
+            <view class="secondhand-footer">
+              <text>👤 {{item.seller_name}}</text>
+              <text>📁 {{item.category}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+
+  <!-- 学习小组 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">学习小组</text>
+      <text class="section-more" bindtap="goToStudy">查看全部</text>
+    </view>
+    <view class="study-list">
+      <block wx:for="{{study}}" wx:key="id">
+        <view class="study-card" bindtap="goToStudyDetail" data-id="{{item.id}}">
+          <view class="study-header">
+            <text class="study-title">{{item.name}}</text>
+            <text class="tag tag-primary">{{item.category}}</text>
+          </view>
+          <text class="study-desc">{{item.description}}</text>
+          <view class="study-footer">
+            <text>👥 {{item.current_members || 1}}/{{item.max_members || 10}}人</text>
+            <text>👤 {{item.creator_name}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>
+
+<!-- 悬浮发布按钮 -->
+<view class="float-btn" bindtap="showPublishMenu">
+  <text>+</text>
+</view>
+
+<!-- 发布菜单弹窗 -->
+<view class="modal-mask" wx:if="{{showPublishMenu}}" bindtap="hidePublishMenu"></view>
+<view class="modal-container" wx:if="{{showPublishMenu}}">
+  <view class="modal-header">
+    <text class="modal-title">发布新内容</text>
+    <text class="modal-close" bindtap="hidePublishMenu">✕</text>
+  </view>
+  <view class="publish-actions">
+    <view class="publish-action" bindtap="doPublish" data-type="task">
+      <view class="publish-icon">🙌</view>
+      <text>发布求助</text>
+    </view>
+    <view class="publish-action" bindtap="doPublish" data-type="lost">
+      <view class="publish-icon">🔍</view>
+      <text>失物招领</text>
+    </view>
+    <view class="publish-action" bindtap="doPublish" data-type="secondhand">
+      <view class="publish-icon">🔄</view>
+      <text>发布二手</text>
+    </view>
+    <view class="publish-action" bindtap="doPublish" data-type="study">
+      <view class="publish-icon">👥</view>
+      <text>创建小组</text>
+    </view>
+  </view>
+</view>

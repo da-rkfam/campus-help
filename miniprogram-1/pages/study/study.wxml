@@ -1,0 +1,46 @@
+<!-- pages/study/study.wxml -->
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-box">
+      <view class="search-icon"></view>
+      <input placeholder="搜索学习小组..." value="{{keyword}}" bindinput="onSearchInput" confirm-type="search" bindconfirm="onSearch" />
+      <text class="cancel-btn" wx:if="{{keyword}}" bindtap="clearSearch">取消</text>
+    </view>
+  </view>
+
+  <!-- 分类筛选 -->
+  <view class="filter-bar">
+    <view class="filter-item {{currentCategory === '' ? 'active' : ''}}" bindtap="filterByCategory" data-category="">全部</view>
+    <view class="filter-item {{currentCategory === '考研' ? 'active' : ''}}" bindtap="filterByCategory" data-category="考研">考研</view>
+    <view class="filter-item {{currentCategory === '高数' ? 'active' : ''}}" bindtap="filterByCategory" data-category="高数">高数</view>
+    <view class="filter-item {{currentCategory === '英语' ? 'active' : ''}}" bindtap="filterByCategory" data-category="英语">英语</view>
+    <view class="filter-item {{currentCategory === '编程' ? 'active' : ''}}" bindtap="filterByCategory" data-category="编程">编程</view>
+  </view>
+
+  <!-- 小组列表 -->
+  <view class="study-list">
+    <block wx:for="{{groups}}" wx:key="id">
+      <view class="study-card" bindtap="goToDetail" data-id="{{item.id}}">
+        <view class="study-header">
+          <text class="study-title">{{item.name}}</text>
+          <text class="tag tag-primary">{{item.category}}</text>
+        </view>
+        <text class="study-desc">{{item.description}}</text>
+        <view class="study-footer">
+          <text>👑 {{item.creator_name}}</text>
+          <text>👥 {{item.current_members}}/{{item.max_members}}人</text>
+        </view>
+        <view class="study-time">{{item.create_time}}</view>
+      </view>
+    </block>
+
+    <view wx:if="{{groups.length === 0 && !isLoading}}" class="empty-state">
+      <text>暂无小组</text>
+    </view>
+    
+    <view wx:if="{{isLoading}}" class="loading">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>

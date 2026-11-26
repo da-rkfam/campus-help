@@ -1,0 +1,63 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/tasks/tasks",
+    "pages/task-detail/task-detail",
+    "pages/lost/lost",
+    "pages/lost-detail/lost-detail",
+    "pages/secondhand/secondhand",
+    "pages/secondhand-detail/secondhand-detail",
+    "pages/study/study",
+    "pages/study-detail/study-detail",
+    "pages/profile/profile",
+    "pages/login/login",
+    "pages/publish/publish"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "帮帮校园",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f8f8f8",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#9aa3ab",
+    "selectedColor": "#07c160",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-on.png"
+      },
+      {
+        "pagePath": "pages/tasks/tasks",
+        "text": "求助",
+        "iconPath": "images/tab/heart.png",
+        "selectedIconPath": "images/tab/heart-on.png"
+      },
+      {
+        "pagePath": "pages/lost/lost",
+        "text": "失物",
+        "iconPath": "images/tab/search.png",
+        "selectedIconPath": "images/tab/search-on.png"
+      },
+      {
+        "pagePath": "pages/secondhand/secondhand",
+        "text": "二手",
+        "iconPath": "images/tab/swap.png",
+        "selectedIconPath": "images/tab/swap-on.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab/user.png",
+        "selectedIconPath": "images/tab/user-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

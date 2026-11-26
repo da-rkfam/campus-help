@@ -1,0 +1,93 @@
+/* pages/login/login.wxss */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #07c160, #06ad56);
+  padding: 100rpx 60rpx;
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 100rpx;
+}
+
+.logo-icon {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+}
+
+.logo-text {
+  font-size: 48rpx;
+  color: #fff;
+  font-weight: bold;
+}
+
+.form-container {
+  background: #fff;
+  border-radius: 32rpx;
+  padding: 50rpx 40rpx;
+}
+
+.form-group {
+  margin-bottom: 30rpx;
+}
+
+.form-input {
+  width: 100%;
+  padding: 24rpx;
+  background: #f5f5f5;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.btn-login {
+  background: #07c160;
+  color: #fff;
+  border: none;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  margin-top: 40rpx;
+  width: 100%;
+}
+
+.btn-login:active {
+  background: #06ad56;
+}
+
+.switch-link {
+  text-align: center;
+  margin-top: 40rpx;
+  color: #666;
+  font-size: 28rpx;
+}
+
+.link {
+  color: #07c160;
+  margin-left: 10rpx;
+}
+
+/* ========== v2 视觉优化（追加） ========== */
+
+.container { min-height: 100vh; padding-top: 0;
+  background: linear-gradient(180deg, #eafaf1 0%, #f4f6f8 420rpx); }
+.logo { display: flex; flex-direction: column; align-items: center; gap: 18rpx;
+  padding: 110rpx 0 56rpx; }
+.logo-icon { width: 140rpx; height: 140rpx; border-radius: 40rpx; background: #ffffff;
+  display: flex; align-items: center; justify-content: center; font-size: 64rpx;
+  box-shadow: 0 12rpx 32rpx rgba(7, 193, 96, 0.18); }
+.logo-text { font-size: 40rpx; font-weight: 700; color: var(--text); letter-spacing: 4rpx; }
+
+.form-container { margin: 0 40rpx; padding: 40rpx 36rpx 36rpx; background: #ffffff;
+  border-radius: 32rpx; box-shadow: 0 12rpx 36rpx rgba(17, 24, 28, 0.08); }
+.form-group { margin-bottom: 24rpx; }
+.form-input { background: #f7f8fa; border-radius: 16rpx; padding: 26rpx 24rpx; font-size: 28rpx; }
+.btn-login { display: flex; align-items: center; justify-content: center; height: 88rpx;
+  margin-top: 12rpx; background: var(--brand); color: #ffffff; border-radius: 44rpx;
+  font-size: 32rpx; font-weight: 600; box-shadow: 0 10rpx 24rpx rgba(7, 193, 96, 0.28); }
+.switch-link { margin-top: 28rpx; text-align: center; font-size: 26rpx; color: var(--text-3); }
+.link { margin-left: 8rpx; font-size: 26rpx; font-weight: 600; color: var(--brand); }
+
+/* 修正：输入框高度（文字不再被裁） */
+.form-input { height: 92rpx; line-height: 92rpx; padding: 0 24rpx; }

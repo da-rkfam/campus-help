@@ -1,0 +1,79 @@
+/* pages/publish/publish.wxss */
+.container {
+  padding: 30rpx;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+.form-group {
+  margin-bottom: 32rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 16rpx;
+  font-weight: 500;
+}
+
+.required {
+  color: #fa5151;
+  margin-left: 8rpx;
+}
+
+.form-input, .form-textarea, .form-picker {
+  width: 100%;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  border: 2rpx solid #e5e5e5;
+}
+
+.form-textarea {
+  min-height: 200rpx;
+}
+
+.form-picker {
+  color: #333;
+}
+
+.btn-submit {
+  background: #07c160;
+  color: #fff;
+  border: none;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  width: 100%;
+  margin-top: 60rpx;
+}
+
+.btn-submit:active {
+  background: #06ad56;
+}
+
+/* ========== v2 视觉优化（追加） ========== */
+
+.container { padding-bottom: 260rpx; }
+.form-group { margin: 0 24rpx 20rpx; padding: 26rpx 28rpx; background: #ffffff;
+  border-radius: 24rpx; box-shadow: var(--shadow); }
+.form-label { display: block; margin-bottom: 12rpx; font-size: 26rpx; color: var(--text-2); }
+.form-input, .form-textarea, .form-picker { background: #f7f8fa; border-radius: 16rpx;
+  font-size: 28rpx; }
+.form-textarea { min-height: 220rpx; }
+.btn-submit { position: fixed; left: 24rpx; right: 24rpx; width: auto;
+  box-sizing: border-box; padding: 0;
+  bottom: calc(24rpx + env(safe-area-inset-bottom)); display: flex; align-items: center;
+  justify-content: center; height: 92rpx; background: var(--brand); color: #ffffff;
+  border-radius: 46rpx; font-size: 32rpx; font-weight: 600;
+  box-shadow: 0 12rpx 28rpx rgba(7, 193, 96, 0.3); }
+
+/* 修正：输入框高度与宽度（文字不再被裁） */
+.form-group { padding: 22rpx 24rpx; margin: 0 20rpx 18rpx; }
+.form-input { height: 92rpx; line-height: 92rpx; padding: 0 24rpx; }
+.form-picker { height: 92rpx; line-height: 92rpx; padding: 0 24rpx; }
+.form-textarea { padding: 22rpx 24rpx; line-height: 1.7; min-height: 240rpx; }

@@ -1,0 +1,110 @@
+<!-- pages/profile/profile.wxml -->
+<view class="container">
+  <!-- 未登录状态 -->
+  <view wx:if="{{!userInfo}}" class="login-prompt">
+    <view class="avatar-placeholder">👤</view>
+    <text>登录后查看更多功能</text>
+    <button class="btn-primary" bindtap="goToLogin">立即登录</button>
+  </view>
+
+  <!-- 已登录状态 -->
+  <view wx:else>
+    <!-- 用户信息 -->
+    <view class="profile-header">
+      <view class="avatar">
+        <text>{{userInfo.name.charAt(0)}}</text>
+      </view>
+      <view class="user-info">
+        <text class="name">{{userInfo.name}}</text>
+        <text class="student-id">学号：{{userInfo.student_id}}</text>
+      </view>
+      <view class="logout" bindtap="logout">
+        <text>退出</text>
+      </view>
+    </view>
+
+    <!-- 统计 -->
+    <view class="stats">
+      <view class="stat-item">
+        <text class="num">{{stats.taskCount}}</text>
+        <text class="label">发布任务</text>
+      </view>
+      <view class="stat-item">
+        <text class="num">{{stats.lostCount}}</text>
+        <text class="label">失物信息</text>
+      </view>
+      <view class="stat-item">
+        <text class="num">{{stats.secondhandCount}}</text>
+        <text class="label">二手物品</text>
+      </view>
+      <view class="stat-item">
+        <text class="num">{{stats.studyCount}}</text>
+        <text class="label">创建小组</text>
+      </view>
+    </view>
+
+    <!-- 标签页 -->
+    <view class="tabs">
+      <view class="tab {{activeTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0">我的任务</view>
+      <view class="tab {{activeTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-index="1">我的失物</view>
+      <view class="tab {{activeTab === 2 ? 'active' : ''}}" bindtap="switchTab" data-index="2">我的二手</view>
+      <view class="tab {{activeTab === 3 ? 'active' : ''}}" bindtap="switchTab" data-index="3">我的小组</view>
+      <view class="tab {{activeTab === 4 ? 'active' : ''}}" bindtap="switchTab" data-index="4">加入的小组</view>
+    </view>
+
+    <!-- 我的任务 -->
+    <view class="tab-content" wx:if="{{activeTab === 0}}">
+      <block wx:for="{{myTasks}}" wx:key="id">
+        <view class="item" bindtap="goToTaskDetail" data-id="{{item.id}}">
+          <text class="item-title">{{item.title}}</text>
+          <text class="item-status">{{item.status}}</text>
+        </view>
+      </block>
+      <view wx:if="{{myTasks.length === 0}}" class="empty">暂无发布的任务</view>
+    </view>
+
+    <!-- 我的失物 -->
+    <view class="tab-content" wx:if="{{activeTab === 1}}">
+      <block wx:for="{{myLost}}" wx:key="id">
+        <view class="item" bindtap="goToLostDetail" data-id="{{item.id}}">
+          <text class="item-title">{{item.title}}</text>
+          <text class="item-type">{{item.type}}</text>
+        </view>
+      </block>
+      <view wx:if="{{myLost.length === 0}}" class="empty">暂无失物信息</view>
+    </view>
+
+    <!-- 我的二手 -->
+    <view class="tab-content" wx:if="{{activeTab === 2}}">
+      <block wx:for="{{mySecondhand}}" wx:key="id">
+        <view class="item" bindtap="goToSecondhandDetail" data-id="{{item.id}}">
+          <text class="item-title">{{item.title}}</text>
+          <text class="item-price">¥{{item.price}}</text>
+        </view>
+      </block>
+      <view wx:if="{{mySecondhand.length === 0}}" class="empty">暂无二手物品</view>
+    </view>
+
+    <!-- 我的小组 -->
+    <view class="tab-content" wx:if="{{activeTab === 3}}">
+      <block wx:for="{{myStudy}}" wx:key="id">
+        <view class="item" bindtap="goToStudyDetail" data-id="{{item.id}}">
+          <text class="item-title">{{item.name}}</text>
+          <text class="item-members">{{item.current_members || 1}}/{{item.max_members || 10}}人</text>
+        </view>
+      </block>
+      <view wx:if="{{myStudy.length === 0}}" class="empty">暂无创建的小组</view>
+    </view>
+
+    <!-- 加入的小组 -->
+    <view class="tab-content" wx:if="{{activeTab === 4}}">
+      <block wx:for="{{joinedStudy}}" wx:key="id">
+        <view class="item" bindtap="goToStudyDetail" data-id="{{item.id}}">
+          <text class="item-title">{{item.name}}</text>
+          <text class="item-creator">{{item.creator_name}}</text>
+        </view>
+      </block>
+      <view wx:if="{{joinedStudy.length === 0}}" class="empty">暂无加入的小组</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,122 @@
+<!-- pages/study-detail/study-detail.wxml -->
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-text" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 内容 -->
+  <block wx:else>
+    <!-- 小组信息 -->
+    <view class="detail-card">
+      <text class="detail-title">{{group.name}}</text>
+      <text class="tag tag-primary">{{group.category}}</text>
+    </view>
+
+    <!-- 创建者信息 -->
+    <view class="detail-card">
+      <view class="creator-info">
+        <view class="creator-avatar">
+          <text>{{group.creator_name.charAt(0)}}</text>
+        </view>
+        <view class="creator-detail">
+          <text class="creator-name">{{group.creator_name}}</text>
+          <text class="create-time">{{group.create_time}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 详细信息 -->
+    <view class="detail-card">
+      <view class="info-row">
+        <text class="info-label">地点</text>
+        <text class="info-value">{{group.location || '未填写'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">人数</text>
+        <text class="info-value">{{group.current_members}}/{{group.max_members}}人</text>
+      </view>
+    </view>
+
+    <!-- 小组介绍 -->
+    <view class="detail-card">
+      <text class="section-subtitle">小组介绍</text>
+      <text class="desc-text">{{group.description}}</text>
+    </view>
+
+    <!-- 成员列表 -->
+    <view class="detail-card">
+      <text class="section-subtitle">成员列表 ({{group.members.length}}人)</text>
+      <view class="member-list">
+        <view class="member-item" wx:for="{{group.members}}" wx:key="index">
+          <view class="member-avatar">
+            <text>{{item.charAt(0)}}</text>
+          </view>
+          <text class="member-name">{{item}}</text>
+          <text class="member-role" wx:if="{{item === group.creator_name}}">组长</text>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>
+
+<!-- 底部操作栏 -->
+<view class="bottom-bar" wx:if="{{!loading && group && currentUser}}">
+  <!-- 非成员、非组长、未满员、未申请：显示申请按钮 -->
+  <button wx:if="{{!isMember && !isCreator && !isFull && !hasApplied}}" 
+          class="btn-green" bindtap="applyJoin">申请加入小组</button>
+  
+  <!-- 已申请待审核 -->
+  <view wx:if="{{!isMember && !isCreator && hasApplied}}" class="waiting-text">⏳ 已申请，等待组长审核</view>
+  
+  <!-- 小组已满 -->
+  <view wx:if="{{!isMember && !isCreator && isFull}}" class="waiting-text">👥 小组已满</view>
+  
+  <!-- 成员（非组长）：显示退出按钮 -->
+  <button wx:if="{{isMember && !isCreator}}" class="btn-red" bindtap="leaveGroup">退出小组</button>
+  
+  <!-- 组长：显示申请列表入口 -->
+  <view wx:if="{{isCreator}}" class="btn-group">
+    <button class="btn-green" bindtap="showApplicationsList" wx:if="{{applications.length > 0}}">
+      📋 新申请 ({{applications.length}})
+    </button>
+    <button class="btn-green" bindtap="showApplicationsList" wx:else>
+      📋 暂无新申请
+    </button>
+    <button class="btn-red" bindtap="deleteGroup">解散小组</button>
+  </view>
+</view>
+
+<!-- 申请列表弹窗（仅组长可见） -->
+<view class="modal-mask" wx:if="{{showApplications}}" bindtap="hideApplicationsList"></view>
+<view class="modal-container" wx:if="{{showApplications}}">
+  <view class="modal-header">
+    <text class="modal-title">加入申请</text>
+    <text class="modal-close" bindtap="hideApplicationsList">✕</text>
+  </view>
+
+  <!-- 上下布局：用户信息在上，按钮在下 -->
+  <scroll-view scroll-y style="max-height: 35vh;">
+    <block wx:for="{{applications}}" wx:key="id">
+      <view class="app-item">
+        <!-- 用户信息块 -->
+        <view class="app-info">
+          <view class="app-name-line">
+            <text class="app-name">{{item.user_name}}</text>
+            <text class="app-student-id">{{item.user_student_id}}</text>
+          </view>
+          <text class="app-time">{{item.apply_time}}</text>
+        </view>
+        <!-- 按钮块 -->
+        <view class="app-buttons">
+          <button class="btn-approve" bindtap="auditApplication" data-id="{{item.id}}" data-status="approved">同意</button>
+          <button class="btn-reject" bindtap="auditApplication" data-id="{{item.id}}" data-status="rejected">拒绝</button>
+        </view>
+      </view>
+    </block>
+    
+    <view wx:if="{{applications.length === 0}}" class="empty-app">
+      <text>暂无申请</text>
+    </view>
+  </scroll-view>
+</view>

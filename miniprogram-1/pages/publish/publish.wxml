@@ -1,0 +1,85 @@
+<!-- pages/publish/publish.wxml -->
+<view class="container">
+  <view class="form-group">
+    <text class="form-label">标题 <text class="required">*</text></text>
+    <input class="form-input" placeholder="请输入标题" bindinput="onTitleInput" value="{{title}}" />
+  </view>
+
+  <!-- 求助任务分类 -->
+  <view class="form-group" wx:if="{{type === 'task'}}">
+    <text class="form-label">分类</text>
+    <picker mode="selector" range="{{taskCategories}}" bindchange="onTaskCategoryChange">
+      <view class="form-picker">{{taskCategory}}</view>
+    </picker>
+  </view>
+
+  <!-- 二手分类 -->
+  <view class="form-group" wx:if="{{type === 'secondhand'}}">
+    <text class="form-label">分类</text>
+    <picker mode="selector" range="{{secondhandCategories}}" bindchange="onSecondhandCategoryChange">
+      <view class="form-picker">{{secondhandCategory}}</view>
+    </picker>
+  </view>
+
+  <!-- 学习小组分类 -->
+  <view class="form-group" wx:if="{{type === 'study'}}">
+    <text class="form-label">分类</text>
+    <picker mode="selector" range="{{studyCategories}}" bindchange="onStudyCategoryChange">
+      <view class="form-picker">{{studyCategory}}</view>
+    </picker>
+  </view>
+
+  <!-- 失物类型 -->
+  <view class="form-group" wx:if="{{type === 'lost'}}">
+    <text class="form-label">类型</text>
+    <picker mode="selector" range="{{lostTypes}}" bindchange="onLostTypeChange">
+      <view class="form-picker">{{lostType}}</view>
+    </picker>
+  </view>
+
+  <!-- 描述 -->
+  <view class="form-group">
+    <text class="form-label">详细描述 <text class="required">*</text></text>
+    <textarea class="form-textarea" placeholder="请详细描述..." bindinput="onDescInput" value="{{description}}" maxlength="500" />
+  </view>
+
+  <!-- 地点 -->
+  <view class="form-group">
+    <text class="form-label">地点</text>
+    <input class="form-input" placeholder="如：二食堂" bindinput="onLocationInput" value="{{location}}" />
+  </view>
+
+  <!-- 报酬 (求助任务) -->
+  <view class="form-group" wx:if="{{type === 'task'}}">
+    <text class="form-label">报酬</text>
+    <input class="form-input" placeholder="如：10元或面议" bindinput="onRewardInput" value="{{reward}}" />
+  </view>
+
+  <!-- 联系方式 (失物) -->
+  <view class="form-group" wx:if="{{type === 'lost'}}">
+    <text class="form-label">联系方式</text>
+    <input class="form-input" placeholder="手机号/微信/QQ" bindinput="onContactInput" value="{{contact}}" />
+  </view>
+
+  <!-- 价格 (二手) -->
+  <view class="form-group" wx:if="{{type === 'secondhand'}}">
+    <text class="form-label">价格 <text class="required">*</text></text>
+    <input class="form-input" type="digit" placeholder="请输入价格（元）" bindinput="onPriceInput" value="{{price}}" />
+  </view>
+
+  <!-- 成色 (二手) -->
+  <view class="form-group" wx:if="{{type === 'secondhand'}}">
+    <text class="form-label">成色</text>
+    <picker mode="selector" range="{{conditions}}" bindchange="onConditionChange">
+      <view class="form-picker">{{condition}}</view>
+    </picker>
+  </view>
+
+  <!-- 最大人数 (学习小组) -->
+  <view class="form-group" wx:if="{{type === 'study'}}">
+    <text class="form-label">最大人数</text>
+    <input class="form-input" type="number" placeholder="最大人数（默认10人）" bindinput="onMaxMembersInput" value="{{maxMembers}}" />
+  </view>
+
+  <button class="btn-submit" bindtap="onSubmit" disabled="{{submitting}}">{{submitting ? '发布中...' : '发布'}}</button>
+</view>

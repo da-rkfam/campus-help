@@ -1,0 +1,74 @@
+<!--pages/lost-detail/lost-detail.wxml-->
+<view class="container">
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:else>
+    <view class="card">
+      <text class="title">{{item.title}}</text>
+      <view class="type-tag tag-{{item.type}}">{{item.type}}</view>
+    </view>
+
+    <view class="card publisher-card">
+      <view class="publisher-info">
+        <view class="publisher-avatar">
+          <text>{{item.publisher_name.charAt(0)}}</text>
+        </view>
+        <view class="publisher-detail">
+          <text class="publisher-name">{{item.publisher_name}}</text>
+          <text class="publish-time">{{item.create_time}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="info-row">
+        <text class="info-label">地点</text>
+        <text class="info-value">{{item.location || '未填写'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">联系方式</text>
+        <text class="info-value">{{item.contact || '未填写'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">浏览</text>
+        <text class="info-value">{{item.views || 0}}次</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <text class="section-subtitle">详细描述</text>
+      <text class="description">{{item.description}}</text>
+    </view>
+
+    <view class="card" wx:if="{{item.helper_name}}">
+      <text class="section-subtitle">帮助者</text>
+      <view class="helper-info">
+        <view class="helper-avatar">
+          <text>{{item.helper_name.charAt(0)}}</text>
+        </view>
+        <text class="helper-name">{{item.helper_name}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="bottom-actions" wx:if="{{!loading && item}}">
+  <button wx:if="{{(item.status === '寻找中' || item.status === '待认领') && currentUser && currentUser.id !== item.publisher_id}}" 
+          class="btn-primary" bindtap="applyComplete">申请解决</button>
+  
+  <view wx:if="{{(item.status === '寻找中' || item.status === '待认领') && currentUser && currentUser.id === item.publisher_id}}" 
+        class="waiting-text">等待帮助...</view>
+  
+  <view wx:if="{{item.status === '申请完成' && currentUser && currentUser.id === item.publisher_id}}" 
+        class="button-group">
+    <button class="btn-primary" bindtap="confirmComplete" data-accept="{{true}}">确认解决</button>
+    <button class="btn-danger" bindtap="confirmComplete" data-accept="{{false}}">拒绝</button>
+  </view>
+  
+  <view wx:if="{{item.status === '申请完成' && currentUser && currentUser.id === item.helper_id}}" 
+        class="waiting-text">等待发布者确认...</view>
+  
+  <view wx:if="{{item.status === '已解决'}}" class="completed-text">✓ 已解决</view>
+</view>
